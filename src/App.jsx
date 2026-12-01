@@ -34,7 +34,7 @@ export default function App() {
     visibleEvents.length === 0;
 
   return (
-    <main className="min-h-screen bg-gray-50 text-gray-900">
+    <main className="min-h-screen bg-slate-50 text-slate-900">
       <Header />
 
       <EventStats
@@ -43,16 +43,21 @@ export default function App() {
         savedEvents={savedIds.length}
       />
 
-      <section className="mx-auto max-w-6xl px-6 py-8">
-        <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+      <section className="mx-auto max-w-6xl px-6 pb-16">
+        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="mb-2 text-xs font-bold tracking-widest text-amber-700">
-              EXPLORE
+            <p className="mb-2 text-xs font-bold tracking-[0.2em] text-teal-700">
+              EXPLORE KIGALI
             </p>
-            <h2 className="text-3xl font-bold">Upcoming Events</h2>
+            <h2 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+              Upcoming Events
+            </h2>
+            <p className="mt-2 text-sm text-slate-500">
+              Find experiences worth being part of.
+            </p>
           </div>
 
-          <span className="text-sm text-gray-500">
+          <span className="w-fit rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600">
             {visibleEvents.length} events found
           </span>
         </div>
@@ -71,24 +76,31 @@ export default function App() {
           resetFilters={resetFilters}
         />
 
-        <div className="mb-8 flex flex-wrap gap-3 border-b border-gray-200 pb-6">
+        <div className="mb-8 flex flex-wrap items-center gap-3 border-b border-slate-200 pb-6">
+          <span className="mr-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+            Test UI states:
+          </span>
+
           <button
+            type="button"
             onClick={() => setStatus("loading")}
-            className="rounded-lg bg-gray-200 px-4 py-2 text-sm hover:bg-gray-300"
+            className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 transition hover:border-teal-300 hover:text-teal-800"
           >
             Demo Loading
           </button>
 
           <button
+            type="button"
             onClick={() => setStatus("error")}
-            className="rounded-lg bg-red-100 px-4 py-2 text-sm text-red-800 hover:bg-red-200"
+            className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 transition hover:border-rose-300 hover:text-rose-700"
           >
             Demo Error
           </button>
 
           <button
+            type="button"
             onClick={() => setStatus("ready")}
-            className="rounded-lg bg-green-800 px-4 py-2 text-sm text-white hover:bg-green-900"
+            className="rounded-lg bg-teal-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-900"
           >
             Show Events
           </button>
@@ -109,8 +121,13 @@ export default function App() {
         )}
       </section>
 
-      <footer className="mt-12 bg-green-950 px-6 py-6 text-center text-sm text-green-100">
-        © 2026 Kigali Events Board. Discover what's happening in Kigali.
+      <footer className="border-t border-slate-800 bg-slate-950 px-6 py-8 text-center">
+        <p className="text-sm font-medium text-slate-300">
+          © 2026 Kigali Events Board
+        </p>
+        <p className="mt-2 text-xs text-slate-500">
+          Discover what's happening in Kigali.
+        </p>
       </footer>
     </main>
   );

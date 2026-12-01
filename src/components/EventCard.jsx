@@ -1,53 +1,73 @@
+
 export default function EventCard({ event, saved, onToggleSaved }) {
+  const formattedDate = new Date(event.date).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+
   return (
-    <article className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-      <div className="mb-3 flex items-center justify-between">
-        <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800">
+    <article className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-teal-200 hover:shadow-xl">
+      <div className="mb-5 flex items-center justify-between">
+        <span className="rounded-full bg-teal-50 px-3 py-1.5 text-xs font-semibold text-teal-800">
           {event.category}
         </span>
 
         {event.featured && (
-          <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
-            Featured
+          <span className="rounded-full bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-700">
+            ★ Featured
           </span>
         )}
       </div>
 
-      <h2 className="mb-2 text-xl font-bold text-gray-900">
+      <h3 className="mb-3 text-xl font-bold leading-snug text-slate-900 transition group-hover:text-teal-800">
         {event.title}
-      </h2>
+      </h3>
 
-      <p className="mb-3 text-sm text-gray-600">
+      <p className="mb-5 flex-grow text-sm leading-6 text-slate-500">
         {event.description}
       </p>
 
-      <div className="space-y-2 text-sm text-gray-700">
-        <p>📍 {event.location}</p>
-        <p>
-          📅{" "}
-          {new Date(`${event.date}T00:00:00`).toLocaleDateString("en-GB", {
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-          })}
-        </p>
-        <p>Price: {event.price === 0 ? "Free" : `${event.price.toLocaleString()} RWF`}</p>
-        <p className={event.seats > 0 ? "text-green-700" : "font-semibold text-red-600"}>
-          {event.seats > 0
-            ? `${event.seats} seats available`
-            : "Fully booked"}
-        </p>
+      <div className="space-y-3 border-t border-slate-100 pt-5 text-sm">
+        <div className="flex items-start gap-3 text-slate-600">
+          <span>📅</span>
+          <span>{formattedDate}</span>
+        </div>
+
+        <div className="flex items-start gap-3 text-slate-600">
+          <span>📍</span>
+          <span>{event.location}</span>
+        </div>
+
+        <div className="flex items-center justify-between pt-2">
+          <span className="font-bold text-slate-900">
+            {event.price === 0
+              ? "Free"
+              : `${event.price.toLocaleString()} RWF`}
+          </span>
+
+          <span
+            className={`rounded-full px-3 py-1 text-xs font-semibold ${
+              event.seats > 0
+                ? "bg-emerald-50 text-emerald-700"
+                : "bg-rose-50 text-rose-700"
+            }`}
+          >
+            {event.seats > 0 ? `${event.seats} seats left` : "Fully booked"}
+          </span>
+        </div>
       </div>
 
       <button
+        type="button"
         onClick={() => onToggleSaved(event.id)}
-        className={`mt-5 w-full rounded-lg px-4 py-2 font-semibold transition ${
+        className={`mt-6 w-full rounded-xl px-4 py-3 text-sm font-semibold transition ${
           saved
-            ? "bg-gray-200 text-gray-800 hover:bg-gray-300"
-            : "bg-green-800 text-white hover:bg-green-900"
+            ? "border border-teal-700 bg-teal-50 text-teal-800 hover:bg-teal-100"
+            : "bg-slate-900 text-white hover:bg-teal-800"
         }`}
       >
-        {saved ? "Saved" : "Save Event"}
+        {saved ? "✓ Saved" : "＋ Save Event"}
       </button>
     </article>
   );
